@@ -4,11 +4,17 @@ class Account:
         self.owner = owner
         self.balance = balance
 
+    def deposit(self, amount):
+        if amount > 0:
+            self.balance = self.balance + amount
+        else:
+            raise ValueError('Valor igual ou inferior a zero! Tente novamente!')
+
     @property
     def balance(self):
         return self._balance
 
-    @balance.setter()
+    @balance.setter
     def balance(self, new_balance):
         if new_balance < 0:
             raise ValueError('Saldo não pode ser negativo!')
