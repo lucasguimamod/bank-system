@@ -10,6 +10,15 @@ class Account:
         else:
             raise ValueError('Valor igual ou inferior a zero! Tente novamente!')
 
+    def withdraw(self, amount):
+        if amount > 0:
+            if amount <= self.balance:
+                self.balance = self.balance - amount
+            else:
+                raise ValueError('Saldo insuficiente!')
+        else:
+            raise ValueError('Valor igual ou inferior a zero! Tente novamente!')
+
     @property
     def balance(self):
         return self._balance
