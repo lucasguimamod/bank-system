@@ -16,16 +16,16 @@ def main():
                 continue
         account1.deposit(amount)
         print('Depósito realizado com sucesso!')
-    elif user == 2:
+    elif user == 3:
         while True:
             try:
                 amount = float(input('Valor do saque: '))
+                account1.withdraw(amount)
+                print('Saque realizado com sucesso!')
                 break
-            except ValueError:
-                print('Tipo de entrada de dados inválida! Tente novamente!')
+            except ValueError as error:
+                print(error)
                 continue
-        account1.withdraw(amount)
-        print('Saque realizado com sucesso!')
 
 if __name__ == __main__:
     main()
