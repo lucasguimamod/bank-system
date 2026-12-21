@@ -6,7 +6,10 @@ def main():
     '2 - Depositar\n'
     '3 - Sacar\n'
     'Escolha: '))
-    if user == 2:
+    if user == 1:
+        print(f'Seu saldo atual é {account1.balance:.2f}')
+        return
+    elif user == 2:
         while True:
             try:
                 amount = float(input('Valor do depósito: '))
