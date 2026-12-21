@@ -1,34 +1,45 @@
 from account import *
 
-def main():
-    user = int(input('Digite a opção desejada:\n'
-    '1 - Ver saldo\n'
-    '2 - Depositar\n'
-    '3 - Sacar\n'
-    'Escolha: '))
-    if user == 1:
-        print(f'Seu saldo atual é {account1.balance:.2f}')
-        return
-    elif user == 2:
-        while True:
-            try:
-                amount = float(input('Valor do depósito: '))
-                break
-            except ValueError:
-                print('Tipo de entrada de dados inválida! Tente novamente!')
-                continue
-        account1.deposit(amount)
-        print('Depósito realizado com sucesso!')
-    elif user == 3:
-        while True:
-            try:
-                amount = float(input('Valor do saque: '))
-                account1.withdraw(amount)
-                print('Saque realizado com sucesso!')
-                break
-            except ValueError as error:
-                print(error)
-                continue
+account1 = Account(1, 'Lucas', 1000)
 
-if __name__ == __main__:
+def main():
+    while True:
+        user = int(input('Digite a opção desejada:\n'
+        '1 - Ver saldo\n'
+        '2 - Depositar\n'
+        '3 - Sacar\n'
+        '4 - Sair\n'
+        'Escolha do usuário: '))
+        if user == 1:
+            print(f'Seu saldo atual é {account1.balance:.2f}')
+            continue
+        elif user == 2:
+            while True:
+                try:
+                    amount = float(input('Valor do depósito: '))
+                    account1.deposit(amount)
+                    print('Depósito realizado com sucesso!')
+                    break
+                except ValueError as error:
+                    print(error)
+                    continue
+            
+        elif user == 3:
+            while True:
+                try:
+                    amount = float(input('Valor do saque: '))
+                    account1.withdraw(amount)
+                    print('Saque realizado com sucesso!')
+                    break
+                except ValueError as error:
+                    print(error)
+                    continue
+        elif user == 4:
+            print('Obrigado por utilizar nosso banco!')
+            break
+        else:
+            print('Opção inválida! Tente novamente!')
+            continue
+
+if __name__ == '__main__':
     main()
