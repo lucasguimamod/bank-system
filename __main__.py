@@ -4,12 +4,19 @@ account1 = Account(1, 'Lucas', 1000)
 
 def main():
     while True:
-        user = int(input('Digite a opção desejada:\n'
-        '1 - Ver saldo\n'
-        '2 - Depositar\n'
-        '3 - Sacar\n'
-        '4 - Sair\n'
-        'Escolha do usuário: '))
+        while True:
+            try:
+                user = int(input('Digite a opção desejada:\n'
+                '1 - Ver saldo\n'
+                '2 - Depositar\n'
+                '3 - Sacar\n'
+                '4 - Sair\n'
+                'Escolha do usuário: '))
+                break
+            except ValueError:
+                print('Entrada inválida! Digite um número!')
+                continue
+        
         if user == 1:
             print(f'Seu saldo atual é {account1.balance:.2f}')
             continue
